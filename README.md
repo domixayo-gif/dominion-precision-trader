@@ -9,6 +9,10 @@ A demo-first Forex and cryptocurrency trading system for FP Markets MetaTrader 5
 - The first milestone is a tested simulation/risk engine, followed by FP Markets MT5 demo connectivity.
 - A nominal 1:2 reward-to-risk target is a trade-planning rule, not a profitability guarantee.
 
+## Current baseline strategy
+
+The initial research strategy is a multi-timeframe trend pullback: EMA 20/50/200 alignment, H4 EMA confirmation, RSI(14) pullback recovery, ATR(14) volatility filtering, a 1.5 ATR stop, and a 2R target. It is a hypothesis to test, not a proven profitable system. Candidates must beat it on realistic out-of-sample results before automatic PAPER/DEMO promotion.
+
 ## Planned architecture
 
 - `src/dominion_trader/`: application, configuration, domain models, risk, strategies, execution, broker adapters, learning, and reporting.
