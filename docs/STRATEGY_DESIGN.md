@@ -27,3 +27,7 @@ A candidate is not promoted because its win rate looks attractive. The learning 
 ## Initial limitations
 
 This first implementation is a strategy proposal module and evaluation primitive. It does not yet connect to market data, perform a complete historical backtest, submit broker orders, or prove an edge. Those require the paper broker, data pipeline, cost model, and integration tests.
+
+## Backtesting assumptions
+
+The event-driven backtester enters at the next candle open, applies spread and slippage, charges per-unit commissions and per-bar swap assumptions, and resolves a candle touching both stop and target conservatively as a stop-out. It records returns in initial-risk (R) units for later learning evaluation. Broker-specific cost schedules and intrabar tick replay remain required before treating historical results as evidence of tradable performance.
