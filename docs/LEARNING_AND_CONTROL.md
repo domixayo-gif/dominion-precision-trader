@@ -69,3 +69,7 @@ Telegram is a companion notification and limited-control interface, not the only
 - UI clearly shows current strategy/version and why it changed.
 - Telegram alerts and safe status commands work without being required for core trading.
 - Live execution remains disabled; no learning event can enable it.
+
+## Implemented adaptive service contract
+
+The bounded adaptive service creates eight one-parameter challengers (EMA periods, RSI period, or ATR stop multiple), ranks them on validation returns, and evaluates only the selected challenger on the untouched holdout. A passing challenger becomes the active strategy configuration and increments the strategy version in PAPER/DEMO only. The service supports rollback to the previous configuration. The caller must provide returns from the chronological cost-aware backtester; persistent scheduling, journal ingestion, and runtime wiring remain separate integration milestones.
