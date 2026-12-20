@@ -87,7 +87,12 @@ class MT5DemoAdapter:
         values = self._mt5.copy_rates_from_pos(symbol, timeframe, 1, count)
         if values is None:
             raise RuntimeError(f"MT5 rates request failed: {self._mt5.last_error()}")
-        return tuple(dict(row) for row in values)
+        names = values.dtype.names or ()
+        rows = []
+        for row in values:
+            rows.append({name: (row[name].item() if hasattr(row[name], "item") else row[name])
+                         for name in names})
+        return tuple(rows)
 
     def disconnect(self) -> None:
         if self._connected:
