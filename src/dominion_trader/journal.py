@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import contextmanager
+from collections.abc import Iterator
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
@@ -39,8 +41,17 @@ class TradeJournal:
         connection.execute("PRAGMA foreign_keys = ON")
         return connection
 
+    @contextmanager
+    def _session(self) -> Iterator[sqlite3.Connection]:
+        connection = self._connect()
+        try:
+            with connection:
+                yield connection
+        finally:
+            connection.close()
+
     def _initialize(self) -> None:
-        with self._connect() as db:
+        with self._session() as db:
             db.execute("PRAGMA journal_mode = WAL")
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS trades (
@@ -80,7 +91,7 @@ class TradeJournal:
             raise ValueError("Trade key and symbol are required")
         if trade.side not in {"buy", "sell"}:
             raise ValueError("Trade side must be buy or sell")
-        with self._connect() as db:
+        with self._session() as db:
             db.execute(
                 """INSERT INTO trades
                 (trade_key,symbol,side,strategy_version,entry_time,entry_price,stop_loss,
