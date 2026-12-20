@@ -89,6 +89,12 @@ class LearningEngine:
     def champion(self) -> StrategyVersion | None:
         return self._champion
 
+    def initialize_champion(self, version: StrategyVersion) -> None:
+        """Pin the baseline version before any challenger is evaluated."""
+        if self._champion is not None:
+            raise RuntimeError("Initial champion has already been set")
+        self._champion = version
+
     def evaluate(
         self,
         baseline_holdout: Sequence[Decimal],
