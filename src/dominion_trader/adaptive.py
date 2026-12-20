@@ -1,7 +1,7 @@
 """Bounded, one-variable-at-a-time strategy experiments and paper/demo promotion."""
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, replace
 from decimal import Decimal
 from typing import Callable, Sequence
 
@@ -55,7 +55,7 @@ def generate_candidates(current: StrategyConfig) -> tuple[StrategyConfig, ...]:
 
 
 def _version_parameters(config: StrategyConfig) -> tuple[tuple[str, str], ...]:
-    return tuple(sorted((name, str(value)) for name, value in vars(config).items()))
+    return tuple(sorted((item.name, str(getattr(config, item.name))) for item in fields(config)))
 
 
 def _next_version(version: str) -> str:
