@@ -6,7 +6,6 @@ it never invents balances, P&L, positions, or execution state.
 from __future__ import annotations
 
 import secrets
-from decimal import Decimal
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, status
