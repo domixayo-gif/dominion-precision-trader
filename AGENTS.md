@@ -27,7 +27,7 @@ Build a demo-first Forex and crypto trading system for FP Markets through MetaTr
 - MT5 adapter isolated behind a broker protocol. The MetaTrader5 Python package is platform-specific; tests must run without MT5 installed.
 - Strategies produce proposals only. Risk engine approves/rejects. Separate execution service submits orders.
 - Build deterministic simulation and realistic-cost backtesting before strategies.
-- Learning loop: immutable journal, labeled outcomes, experiment registry, walk-forward/out-of-sample evaluation, human-reviewed promotion. AI must never bypass risk controls or auto-deploy unvalidated changes.
+- Learning loop: immutable journal, labeled outcomes, experiment registry, walk-forward/out-of-sample evaluation, and automatic promotion of candidates that pass objective gates into PAPER/DEMO only. The learner must never bypass risk controls or deploy unvalidated changes.
 - Structured logs, decision explanations, order lifecycle tracking, health checks, daily reports.
 
 ## Work sequence
